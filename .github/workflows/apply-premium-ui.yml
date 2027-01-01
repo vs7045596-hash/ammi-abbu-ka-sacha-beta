@@ -1,3 +1,4 @@
+# One-time replacement workflow; trigger on workflow file updates.
 name: Apply premium Mini App ZIP
 
 on:
@@ -17,7 +18,6 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-
       - name: Replace repository with uploaded ZIP contents
         shell: bash
         run: |
