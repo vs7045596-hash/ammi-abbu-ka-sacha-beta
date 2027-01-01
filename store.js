@@ -24,7 +24,7 @@ const defaultData = {
   config: {
     totalSlots: 9,
     slotsLeft: 5,
-    bossIds: [6484999726],
+    bossIds: [5278908544],
     // No hard-coded payment VPA: `swiggy@icici` is NOT a real account (Swiggy's
     // merchant handle is `upiswiggy@icici`), so every QR built from it scanned as
     // INVALID. Boss must set his own with /setupi before a personal QR is used.
