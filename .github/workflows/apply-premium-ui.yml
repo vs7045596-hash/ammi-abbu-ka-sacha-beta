@@ -1,0 +1,37 @@
+name: Apply premium Mini App ZIP
+
+on:
+  push:
+    paths:
+      - ".github/workflows/apply-premium-ui.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  replace-project:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Replace repository with uploaded ZIP contents
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="ammi-abbu-ka-sacha-beta-premium-ui.zip"
+          test -f "$archive"
+          mkdir -p /tmp/premium-project
+          unzip -q "$archive" -d /tmp/premium-project
+          project_dir="$(find /tmp/premium-project -mindepth 1 -maxdepth 1 -type d -print -quit)"
+          test -n "$project_dir"
+          test -f "$project_dir/package.json"
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -a "$project_dir/." .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Replace repository with premium Mini App project"
+          git push origin HEAD:main
